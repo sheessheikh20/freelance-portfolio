@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Alchemist — Authentic Web & Alchemy Symbol Fusion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #060709;
+      --card-bg: rgba(14, 17, 24, 0.9);
+      --border: rgba(255, 230, 0, 0.22);
+      --yellow: #FFE600;
+      --gold-dark: #A87600;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      padding: 40px 20px 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background-image: 
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(255, 230, 0, 0.1), transparent 70%),
+        radial-gradient(circle at 100% 100%, rgba(255, 230, 0, 0.05), transparent 50%);
+    }
+    .header {
+      text-align: center;
+      max-width: 820px;
+      margin-bottom: 40px;
+    }
+    .badge {
+      display: inline-block;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 230, 0, 0.08);
+      border: 1px solid rgba(255, 230, 0, 0.3);
+      color: var(--yellow);
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 5vw, 2.9rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+    h1 span {
+      background: linear-gradient(135deg, #FFFDF0 20%, #FFE600 60%, #E5A700 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    p.lead {
+      color: #94a3b8;
+      font-size: 1.02rem;
+      line-height: 1.6;
+    }
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      max-width: 1000px;
+      width: 100%;
+      margin-bottom: 44px;
+    }
+    .breakdown-card {
+      background: rgba(20, 24, 35, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      padding: 22px 24px;
+    }
+    .breakdown-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.95rem;
+      color: var(--yellow);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .breakdown-card p {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+    .symbols-list {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .sym-pill {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.72rem;
+      background: rgba(255, 230, 0, 0.1);
+      border: 1px solid rgba(255, 230, 0, 0.25);
+      color: var(--yellow);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 32px;
+      max-width: 1140px;
+      width: 100%;
+    }
+    .concept-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 36px 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .concept-card:hover {
+      border-color: var(--yellow);
+      transform: translateY(-6px);
+      box-shadow: 0 24px 60px rgba(255, 230, 0, 0.2);
+    }
+    .concept-card.heroic {
+      border: 1.5px solid var(--yellow);
+      background: linear-gradient(180deg, rgba(28, 33, 46, 0.95) 0%, rgba(14, 17, 24, 0.95) 100%);
+    }
+    .ribbon {
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      background: var(--yellow);
+      color: #000;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .emblem-stage {
+      width: 190px;
+      height: 190px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 10px 0 24px;
+      position: relative;
+    }
+    .emblem-stage::before {
+      content: '';
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      background: radial-gradient(circle, rgba(255, 230, 0, 0.16) 0%, transparent 70%);
+      filter: blur(20px);
+      z-index: 0;
+    }
+    .emblem-stage svg {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.85));
+    }
+    .concept-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 8px;
+      text-align: center;
+      letter-spacing: -0.02em;
+    }
+    .concept-desc {
+      font-size: 0.88rem;
+      color: #94a3b8;
+      line-height: 1.55;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .nav-preview-box {
+      width: 100%;
+      background: rgba(8, 10, 15, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .nav-logo-icon {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+    }
+    .nav-brand-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .nav-brand-title strong {
+      color: var(--yellow);
+      text-shadow: 0 0 10px rgba(255, 230, 0, 0.35);
+    }
+    .nav-brand-sub {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.68rem;
+      color: #94a3b8;
+    }
+
+    /* SVG Live Animations */
+    .anim-orbit-spin {
+      transform-origin: 60px 60px;
+      animation: spinOrbit 22s linear infinite;
+    }
+    @keyframes spinOrbit {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .anim-pulse-spark {
+      transform-origin: 60px 60px;
+      animation: pulseSpark 3s ease-in-out infinite alternate;
+    }
+    @keyframes pulseSpark {
+      0% { transform: scale(0.97); filter: brightness(1); }
+      100% { transform: scale(1.03); filter: brightness(1.25) drop-shadow(0 0 8px #FFE600); }
+    }
+    .anim-brackets-glow {
+      animation: bracketsGlow 3s ease-in-out infinite alternate;
+    }
+    @keyframes bracketsGlow {
+      0% { opacity: 0.9; }
+      100% { opacity: 1; filter: drop-shadow(0 0 6px rgba(255, 230, 0, 0.5)); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="badge">Authentic Brand Semiotics • Gen-Z Modern</div>
+    <h1>The Living <span>WEB ALCHEMIST</span> Synthesis</h1>
+    <p class="lead">
+      Fusing the definitive symbols of the Web (Code Brackets &lt; &gt;, Nodes, 'W' Geometry) with the quintessential symbols of Alchemy (Transmutation Star ✦, Solar Gold Core ☉, Astrolabe). Zero triangles.
+    </p>
+  </div>
+
+  <div class="breakdown-grid">
+    <div class="breakdown-card">
+      <h3>🌐 Web Symbols Used</h3>
+      <p>The universal language of web engineering: Code Brackets (<code>&lt; &gt;</code>), connected data coordinates, and the aerodynamic fluid <strong>'W'</strong> contour.</p>
+      <div class="symbols-list">
+        <span class="sym-pill">&lt; / &gt; Code Brackets</span>
+        <span class="sym-pill">Data Nodes</span>
+        <span class="sym-pill">Fluid 'W' Flow</span>
+      </div>
+    </div>
+    <div class="breakdown-card">
+      <h3>⚗️ Alchemy Symbols Used</h3>
+      <p>The secret of transmutation: The <strong>Transmutation Star ✦</strong>, the ancient Egyptian/Hermetic <strong>Solar Gold Symbol ☉</strong> (Circumpunct), and the <strong>Astrolabe Ring</strong>.</p>
+      <div class="symbols-list">
+        <span class="sym-pill">✦ Transmutation Star</span>
+        <span class="sym-pill">☉ Gold Glyph (Sun)</span>
+        <span class="sym-pill">Astrolabe Crucible</span>
+      </div>
+    </div>
+    <div class="breakdown-card">
+      <h3>✨ The Transmutation Story</h3>
+      <p>Raw client requirements and lines of code enter through the web brackets, pass through the alchemical crucible, and emerge as high-converting commercial gold.</p>
+      <div class="symbols-list">
+        <span class="sym-pill">Code → Gold</span>
+        <span class="sym-pill">Zero Triangles</span>
+        <span class="sym-pill">Live Motion</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="showcase-grid">
+
+    <!-- MASTER EMBLEM: THE CODE-CRUCIBLE TRANSMUTATION (< ✦ > with 'W' Flow) -->
+    <div class="concept-card heroic">
+      <div class="ribbon">The Ultimate Fusion</div>
+
+      <div class="emblem-stage">
+        <!-- SVG MASTER: CODE BRACKETS + W-FLOW + 4-POINT TRANSMUTATION STAR + GOLD ☉ CORE -->
+        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="fusGoldLight" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFFDF0" />
+              <stop offset="35%" stop-color="#FFE600" />
+              <stop offset="70%" stop-color="#D49A00" />
+              <stop offset="100%" stop-color="#543600" />
+            </linearGradient>
+
+            <linearGradient id="fusChrome" x1="100%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#FFFDF0" />
+              <stop offset="45%" stop-color="#FFE600" />
+              <stop offset="100%" stop-color="#8A5E00" />
+            </linearGradient>
+
+            <linearGradient id="fusDark" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#3D2600" />
+              <stop offset="60%" stop-color="#B87D00" />
+              <stop offset="100%" stop-color="#FFE600" />
+            </linearGradient>
+
+            <filter id="fusGlow" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity="0.9" />
+              <feDropShadow dx="0" dy="0" stdDeviation="12" flood-color="#FFE600" flood-opacity="0.5" />
+            </filter>
+          </defs>
+
+          <g filter="url(#fusGlow)">
+            <!-- 1. ALCHEMICAL ASTROLABE ORBIT & WEB DATA NODES (Subtly Rotating) -->
+            <g class="anim-orbit-spin">
+              <circle cx="60" cy="60" r="52" stroke="#FFE600" stroke-width="1.2" stroke-opacity="0.22" stroke-dasharray="8 6" fill="none" />
+              <circle cx="60" cy="60" r="42" stroke="#FFFFFF" stroke-width="0.6" stroke-opacity="0.12" fill="none" />
+              <!-- Cardinal Web Nodes (Data Mesh Coordinates) -->
+              <circle cx="60" cy="8" r="2.2" fill="#FFE600" />
+              <circle cx="60" cy="112" r="2.2" fill="#FFE600" />
+              <circle cx="8" cy="60" r="2.2" fill="#FFE600" />
+              <circle cx="112" cy="60" r="2.2" fill="#FFE600" />
+              <!-- Sub-cardinal circuit pulses -->
+              <circle cx="95" cy="25" r="1.2" fill="#FFFDF0" opacity="0.6" />
+              <circle cx="25" cy="95" r="1.2" fill="#FFFDF0" opacity="0.6" />
+              <circle cx="25" cy="25" r="1.2" fill="#FFFDF0" opacity="0.6" />
+              <circle cx="95" cy="95" r="1.2" fill="#FFFDF0" opacity="0.6" />
+            </g>
+
+            <!-- 2. THE WEB CODE BRACKETS: < and > (Molded with supersonic curves that suggest 'W') -->
+            <g class="anim-brackets-glow">
+              <!-- Left Code Bracket: < (Curvilinear Liquid Gold Blade) -->
+              <path d="M 40 26 C 30 36, 16 50, 16 60 C 16 70, 30 84, 40 94 L 32 94 C 20 82, 8 68, 8 60 C 8 52, 20 38, 32 26 Z" fill="url(#fusGoldLight)" />
+
+              <!-- Right Code Bracket: > (Curvilinear Liquid Gold Blade) -->
+              <path d="M 80 26 C 90 36, 104 50, 104 60 C 104 70, 90 84, 80 94 L 88 94 C 100 82, 112 68, 112 60 C 112 52, 100 38, 88 26 Z" fill="url(#fusChrome)" />
+
+              <!-- Inner Velocity Struts (Completing the subtle, supersonic 'W' geometry) -->
+              <path d="M 32 94 C 38 82, 46 64, 52 48 L 56 52 C 50 68, 44 86, 38 94 Z" fill="url(#fusDark)" opacity="0.75" />
+              <path d="M 88 94 C 82 82, 74 64, 68 48 L 64 52 C 70 68, 76 86, 82 94 Z" fill="url(#fusGoldLight)" opacity="0.75" />
+            </g>
+
+            <!-- 3. THE ALCHEMICAL TRANSMUTATION STAR ✦ (Breathing in the center crucible) -->
+            <g class="anim-pulse-spark">
+              <!-- Curvilinear Quad Star Core -->
+              <path d="M 60 20 C 60 42, 44 56, 26 60 C 44 64, 60 78, 60 100 C 60 78, 76 64, 94 60 C 76 56, 60 42, 60 20 Z" fill="url(#fusGoldLight)" />
+
+              <!-- Top-Right 3D Specular Facet -->
+              <path d="M 60 20 C 60 42, 76 56, 94 60 L 60 60 Z" fill="url(#fusChrome)" />
+
+              <!-- Bottom-Left Deep Shadow Facet -->
+              <path d="M 60 100 C 60 78, 44 64, 26 60 L 60 60 Z" fill="url(#fusDark)" />
+
+              <!-- Alchemical Diagonal Ray Flares (The Catalyst Emanation) -->
+              <path d="M 60 60 L 82 38 C 72 48, 66 54, 60 60 Z" fill="#FFFDF0" />
+              <path d="M 60 60 L 38 82 C 48 72, 54 66, 60 60 Z" fill="#FFFDF0" />
+
+              <!-- 4. ALCHEMICAL SYMBOL OF GOLD: ☉ (Circumpunct / Solar Singularity) -->
+              <circle cx="60" cy="60" r="5" stroke="#FFFDF0" stroke-width="1.4" fill="none" />
+              <circle cx="60" cy="60" r="2.2" fill="#FFE600" />
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <h2 class="concept-title">Concept A: The Code-Crucible (&lt; ✦ ☉ &gt;)</h2>
+      <p class="concept-desc">
+        The ultimate fusion: Parabolic Web Code Brackets (<strong>&lt; &gt;</strong>) that subtly mold into a supersonic <strong>W</strong>, cradling the 4-point Alchemical Transmutation Star (<strong>✦</strong>) with the ancient alchemical symbol of pure Gold (<strong>☉ Circumpunct</strong>) at its heart.
+      </p>
+
+      <div class="nav-preview-box">
+        <div class="nav-logo-icon">
+          <svg viewBox="0 0 120 120" style="width:100%; height:100%;">
+            <defs>
+              <linearGradient id="nvA" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFFDF0" />
+                <stop offset="40%" stop-color="#FFE600" />
+                <stop offset="100%" stop-color="#C68A00" />
+              </linearGradient>
+            </defs>
+            <path d="M 40 28 C 30 38, 18 50, 18 60 C 18 70, 30 82, 40 92 L 32 92 C 20 80, 10 68, 10 60 C 10 52, 20 40, 32 28 Z" fill="url(#nvA)" />
+            <path d="M 80 28 C 90 38, 102 50, 102 60 C 102 70, 90 82, 80 92 L 88 92 C 100 80, 110 68, 110 60 C 110 52, 100 40, 88 28 Z" fill="url(#nvA)" />
+            <path d="M 60 22 C 60 42, 44 56, 26 60 C 44 64, 60 78, 60 98 C 60 78, 76 64, 94 60 C 76 56, 60 42, 60 22 Z" fill="url(#nvA)" />
+            <circle cx="60" cy="60" r="4" stroke="#FFFDF0" stroke-width="1.2" fill="none" />
+            <circle cx="60" cy="60" r="1.8" fill="#FFE600" />
+          </svg>
+        </div>
+        <div>
+          <div class="nav-brand-title">WEB<strong>ALCHEMIST</strong></div>
+          <div class="nav-brand-sub">by Mohammad Shees</div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- CONCEPT B: THE CYBER-W TRANSMUTATION NEXUS (SUPERSONIC W + CATALYST STAR) -->
+    <div class="concept-card">
+      <div class="emblem-stage">
+        <!-- SVG B: KINETIC W-BLADES WITH INTERLOCKED ALCHEMICAL ESSENCE -->
+        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="wBlade1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFFDF0" />
+              <stop offset="35%" stop-color="#FFE600" />
+              <stop offset="100%" stop-color="#8F5E00" />
+            </linearGradient>
+            <linearGradient id="wBlade2" x1="100%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#FFFDF0" />
+              <stop offset="35%" stop-color="#FFE600" />
+              <stop offset="100%" stop-color="#4A2E00" />
+            </linearGradient>
+            <filter id="wGlow" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity="0.9" />
+              <feDropShadow dx="0" dy="0" stdDeviation="12" flood-color="#FFE600" flood-opacity="0.45" />
+            </filter>
+          </defs>
+
+          <g filter="url(#wGlow)">
+            <!-- Outer Web Circuit Frequency Orbit -->
+            <circle class="anim-orbit-spin" cx="60" cy="60" r="50" stroke="#FFE600" stroke-width="1" stroke-opacity="0.2" stroke-dasharray="4 6" fill="none" />
+
+            <!-- The Cyber W Wings (Left & Right Supersonic Ribbons) -->
+            <path d="M 14 34 C 24 34, 30 68, 42 96 C 48 80, 52 58, 60 38 L 50 38 C 44 56, 38 74, 34 84 C 26 66, 22 50, 14 34 Z" fill="url(#wBlade1)" />
+            <path d="M 106 34 C 96 34, 90 68, 78 96 C 72 80, 68 58, 60 38 L 70 38 C 76 56, 82 74, 86 84 C 94 66, 98 50, 106 34 Z" fill="url(#wBlade2)" />
+
+            <!-- Alchemical Apex Transmutation Star ✦ -->
+            <g class="anim-pulse-spark">
+              <path d="M 60 14 C 60 28, 52 36, 38 38 C 52 40, 60 48, 60 62 C 60 48, 68 40, 82 38 C 68 36, 60 28, 60 14 Z" fill="url(#fusGoldLight)" />
+              <circle cx="60" cy="38" r="4" stroke="#FFFDF0" stroke-width="1.2" fill="none" />
+              <circle cx="60" cy="38" r="1.8" fill="#FFE600" />
+            </g>
+
+            <!-- Bottom Code Anchor Nexus -->
+            <circle cx="60" cy="100" r="2.5" fill="#FFE600" />
+            <path d="M 52 94 L 60 100 L 68 94" stroke="#FFE600" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.6" />
+          </g>
+        </svg>
+      </div>
+
+      <h2 class="concept-title">Concept B: The Kinetic 'W' Catalyst</h2>
+      <p class="concept-desc">
+        A supersonic liquid-gold <strong>W</strong> constructed from high-velocity cyber wings, crowned with a floating alchemical star and gold solar core at the apex. High-speed, aggressive, modern.
+      </p>
+
+      <div class="nav-preview-box">
+        <div class="nav-logo-icon">
+          <svg viewBox="0 0 120 120" style="width:100%; height:100%;">
+            <defs>
+              <linearGradient id="nvB" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFFDF0" />
+                <stop offset="100%" stop-color="#FFE600" />
+              </linearGradient>
+            </defs>
+            <path d="M 16 36 C 24 36, 30 68, 42 94 C 48 80, 52 58, 60 38 L 50 38 C 44 56, 38 74, 34 82 Z" fill="url(#nvB)" />
+            <path d="M 104 36 C 96 36, 90 68, 78 94 C 72 80, 68 58, 60 38 L 70 38 C 76 56, 82 74, 86 82 Z" fill="url(#nvB)" />
+            <circle cx="60" cy="38" r="5" fill="#FFFDF0" />
+          </svg>
+        </div>
+        <div>
+          <div class="nav-brand-title">WEB<strong>ALCHEMIST</strong></div>
+          <div class="nav-brand-sub">by Mohammad Shees</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

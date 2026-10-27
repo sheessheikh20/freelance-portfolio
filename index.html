@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Alchemist &bull; Mohammad Shees | High-Conversion Websites for Local Businesses</title>
+  <meta name="description" content="Web Alchemist by Mohammad Shees. High-performance, conversion-engineered websites for local restaurants, cafÃ©s, gyms, salons, clinics, and businesses.">
+  <link rel="icon" type="image/png" href="favicon.png?v=5">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=5">
+  <link rel="canonical" href="https://webalchemist.dev/">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://webalchemist.dev/">
+  <meta property="og:title" content="Web Alchemist &bull; Mohammad Shees | High-Conversion Websites">
+  <meta property="og:description" content="Sub-second websites engineered to turn local searchers into paying customers. Zero 3rd-party commissions.">
+  <meta property="og:image" content="https://webalchemist.dev/logo.png">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Web Alchemist &bull; Mohammad Shees">
+  <meta name="twitter:description" content="High-performance, conversion-engineered websites for local businesses.">
+
+  <!-- Google Fonts: Syne (Editorial Bold) + Space Grotesk (Tech Accents) + Plus Jakarta Sans (Clean Legible Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Three.js from CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  
+  <link rel="stylesheet" href="style.css?v=3.0">
+</head>
+<body>
+
+  <!-- Cinematic Logo Formation Preloader -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-inner">
+
+      <!-- Animated 3D Logo Formation Emblem -->
+      <div class="alchemist-loader-emblem">
+        <div class="loader-emblem-wrap">
+          <img src="logo-mark.png?v=5" alt="Web Alchemist Logo" class="loader-3d-logo">
+          <div class="loader-holo-ring"></div>
+        </div>
+        <!-- Particle sparks container -->
+        <div class="logo-sparks" id="logoSparks"></div>
+      </div>
+
+      <div class="preloader-brand ldr-brand-anim">WEB<strong>ALCHEMIST</strong></div>
+      <div class="preloader-counter" id="preloaderCounter">0%</div>
+      <div class="preloader-bar"><div class="preloader-bar-fill" id="preloaderFill"></div></div>
+      <div class="preloader-status" id="preloaderStatus">TRANSMUTING DIGITAL EXPERIENCES...</div>
+    </div>
+  </div>
+  </div>
+
+  <!-- Custom Precision Cursor (No Ring) -->
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <!-- Background 3D WebGL Canvas -->
+  <div id="canvas-3d-wrap"></div>
+
+  <!-- Subtle Ambient Glows -->
+  <div class="bg-glow glow-top"></div>
+  <div class="bg-glow glow-bottom"></div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#hero" class="brand-link" id="navLogo" aria-label="Web Alchemist - Mohammad Shees Home">
+        <img src="logo-mark.png?v=5" alt="Web Alchemist Logo" class="brand-logo-img">
+        <div class="brand-text-wrap">
+          <span class="brand-text">WEB<strong>ALCHEMIST</strong></span>
+          <span class="brand-sub">by Mohammad Shees</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="#problem" class="nav-item">The Problem</a>
+        <a href="#calculator" class="nav-item">Calculator</a>
+        <a href="#categories" class="nav-item">What I Build</a>
+        <a href="#work" class="nav-item">Work</a>
+        <a href="#about" class="nav-item">About</a>
+        <a href="#faq" class="nav-item">FAQs</a>
+        <div class="nav-glider-track">
+          <div class="nav-glider" id="navGlider"></div>
+        </div>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn-yellow-sm magnetic-btn nav-desktop-cta">
+          <span>Build My Website <i class="fa-solid fa-arrow-right"></i></span>
+        </a>
+        <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle navigation menu" type="button">
+          <span class="mnt-icon-bar"></span>
+          <span class="mnt-icon-bar"></span>
+          <span class="mnt-icon-bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav-drawer" id="mobileNavDrawer" aria-hidden="true">
+    <div class="mnd-backdrop" id="mndBackdrop"></div>
+    <div class="mnd-panel glass-panel">
+      <div class="mnd-top">
+        <div class="brand-text">WEB<strong>ALCHEMIST</strong></div>
+        <button class="mnd-close" id="mndClose" aria-label="Close menu">&times;</button>
+      </div>
+      <nav class="mnd-links">
+        <a href="#problem" class="mnd-link"><i class="fa-solid fa-triangle-exclamation text-yellow"></i> The Problem</a>
+        <a href="#calculator" class="mnd-link"><i class="fa-solid fa-calculator text-yellow"></i> Savings Calculator</a>
+        <a href="#categories" class="mnd-link"><i class="fa-solid fa-layer-group text-yellow"></i> What I Build</a>
+        <a href="#work" class="mnd-link"><i class="fa-solid fa-briefcase text-yellow"></i> Client Work</a>
+        <a href="#about" class="mnd-link"><i class="fa-solid fa-user-astronaut text-yellow"></i> About Mohammad Shees</a>
+        <a href="#faq" class="mnd-link"><i class="fa-solid fa-circle-question text-yellow"></i> FAQs</a>
+      </nav>
+      <div class="mnd-actions">
+        <a href="#contact" class="btn btn-yellow btn-block mnd-cta">
+          <span>Build My Website <i class="fa-solid fa-arrow-right"></i></span>
+        </a>
+        <div class="mnd-contact-info">
+          <a href="mailto:webalchemist20@gmail.com" class="mnd-contact-link">
+            <i class="fa-regular fa-envelope text-yellow"></i> webalchemist20@gmail.com
+          </a>
+          <a href="https://www.instagram.com/web.achemist" target="_blank" rel="noreferrer" class="mnd-contact-link">
+            <i class="fa-brands fa-instagram text-yellow"></i> @web.achemist (Instagram)
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="page-body">
+
+    <!-- ==============================================================
+         1. HERO: "YOUR BUSINESS DESERVES A WEBSITE"
+         ============================================================== -->
+    <section class="hero-section" id="hero">
+      <div class="container hero-grid">
+        
+        <div class="hero-text-col">
+          <div class="hero-tag-badge">
+            <span class="badge-dot"></span>
+            <span>BESPOKE WEBSITES CRAFTED TO GROW YOUR BUSINESS</span>
+          </div>
+
+          <h1 class="hero-title text-pressure" data-text-pressure="true">
+            <span class="hero-headline-line hero-headline-white">I Build Websites That</span>
+            <span class="hero-headline-line hero-headline-yellow accent-text">Make Local Businesses</span>
+            <span class="hero-headline-line hero-headline-white">Stand Out &amp; Fill Up.</span>
+          </h1>
+
+          <p class="hero-description">
+            Sub-second, mobile-engineered websites designed to turn local searchers into paying regulars. <strong>Without 30% middleman commissions, months of agency delays, or technical headaches.</strong>
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#work" class="btn btn-yellow btn-lg magnetic-btn">
+              <span>View My Work <i class="fa-solid fa-arrow-down"></i></span>
+            </a>
+            <a href="#contact" class="btn btn-outline-white btn-lg magnetic-btn">
+              <span>Build My Website <i class="fa-solid fa-arrow-right"></i></span>
+            </a>
+          </div>
+
+          <!-- Mobile Quick Action Chips (Fast Jump to Avoid Endless Scrolling) -->
+          <div class="hero-quick-chips" id="heroQuickChips" aria-label="Quick Section Navigation">
+            <span class="quick-chips-label"><i class="fa-solid fa-bolt text-yellow"></i> Jump to:</span>
+            <div class="chips-scroller">
+              <a href="#work" class="quick-chip-btn"><i class="fa-solid fa-briefcase text-yellow"></i> Live Work <span class="chip-badge">2</span></a>
+              <a href="#calculator" class="quick-chip-btn"><i class="fa-solid fa-calculator text-yellow"></i> ROI Calculator</a>
+              <a href="#categories" class="quick-chip-btn"><i class="fa-solid fa-layer-group text-yellow"></i> Services</a>
+              <a href="#problem" class="quick-chip-btn"><i class="fa-solid fa-triangle-exclamation text-yellow"></i> The Problem</a>
+              <a href="#contact" class="quick-chip-btn"><i class="fa-solid fa-phone text-yellow"></i> Contact</a>
+            </div>
+          </div>
+
+          <div class="hero-proof-stats">
+            <div class="stat-cell">
+              <span class="stat-num">50+</span>
+              <span class="stat-lbl">Local Businesses Built</span>
+            </div>
+            <div class="stat-sep"></div>
+            <div class="stat-cell">
+              <span class="stat-num">&lt;0.8s</span>
+              <span class="stat-lbl">Median Page Speed</span>
+            </div>
+            <div class="stat-sep"></div>
+            <div class="stat-cell">
+              <span class="stat-num">0%</span>
+              <span class="stat-lbl">Middleman Commissions</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Hanging Lanyard ID Badge -->
+        <div class="hero-interactive-col">
+          <div class="lanyard-stage" id="lanyardStage">
+            <!-- Ceiling Anchor Hook -->
+            <div class="lanyard-anchor-hook">
+              <div class="hook-nail"></div>
+              <div class="hook-bar"></div>
+            </div>
+
+            <div class="lanyard-assembly" id="lanyardAssembly">
+              <div class="lanyard-clip">
+                <div class="clip-ring-top"></div>
+                <div class="clip-body-main"></div>
+              </div>
+
+              <div class="lanyard-card lanyard-card-minimal" id="acrylicPassCard">
+                <div class="card-punch-hole"></div>
+                <div class="card-shine"></div>
+
+                <div class="card-minimal-header">
+                  <div class="card-min-brand">
+                    <img src="logo-mark.png?v=5" alt="Web Alchemist" class="min-brand-logo">
+                    <span class="min-brand-title">WEB<strong>ALCHEMIST</strong></span>
+                  </div>
+                  <div class="card-status-pill">
+                    <span class="status-indicator-dot"></span>
+                    <span>VERIFIED</span>
+                  </div>
+                </div>
+
+                <div class="card-minimal-body">
+                  <div class="card-min-avatar">
+                    <img src="logo-mark.png?v=5" alt="Web Alchemist" style="width: 38px; height: 38px; border-radius: 50%; object-fit: contain; filter: drop-shadow(0 0 10px rgba(255,230,0,0.6));">
+                  </div>
+
+                  <div class="card-min-info">
+                    <h3 class="min-name">Mohammad Shees</h3>
+                    <div class="min-role">WEB DEVELOPER</div>
+                  </div>
+
+                  <div class="card-barcode">
+                    <div class="barcode-lines">
+                      <span></span><span></span><span></span><span></span><span></span>
+                      <span></span><span></span><span></span><span></span><span></span>
+                      <span></span><span></span><span></span><span></span><span></span>
+                      <span></span><span></span><span></span><span></span><span></span>
+                      <span></span><span></span><span></span><span></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==============================================================
+         2. THE PROBLEM SECTION
+         ============================================================== -->
+    <section class="section problem-section" id="problem">
+      <div class="container">
+        
+        <div class="section-tag">
+          <span class="tag-num">02</span>
+          <span>THE UNCOMFORTABLE REALITY</span>
+        </div>
+
+        <h2 class="section-heading">
+          Why Great Local Businesses Lose Customers Every Day.
+        </h2>
+        <p class="section-subheading">
+          You take immense pride in your craftsmanship, patient care, services, or hospitality, yet an outdated digital presence quietly drives local buyers straight to competitors.
+        </p>
+
+        <!-- Architectural 3-Card Bento Audit (High Efficiency, Zero Bloat) -->
+        <div class="problem-bento-grid">
+          
+          <!-- Bento 1: Wide Anchor - The Middleman Fee Trap vs Direct Ownership -->
+          <div class="bento-cell bento-hero-cell glass-panel">
+            <div class="bc-top">
+              <span class="bc-kicker"><i class="fa-solid fa-triangle-exclamation text-yellow"></i> 18% TO 30% MARGIN EROSION</span>
+              <span class="bc-metric-pill">₹6,72,000+ Lost / Year</span>
+            </div>
+            <h3 class="bc-title">Lead Broker Commissions & Customer Data Lock-in</h3>
+            <p class="bc-desc">
+              Middleman aggregators, booking directories, and lead brokers take up to 30% on every transaction while obscuring your clients' contact information to advertise competitors to them.
+            </p>
+            <div class="bc-comparison-strip">
+              <div class="bcs-side bad">
+                <span class="bcs-tag"><i class="fa-solid fa-xmark"></i> 3rd-Party Directories & Brokers</span>
+                <ul>
+                  <li>18% &ndash; 30% skim on every booking or sale</li>
+                  <li>Customer contact information locked away</li>
+                  <li>Competitor ads displayed on your listing</li>
+                </ul>
+              </div>
+              <div class="bcs-divider">VS</div>
+              <div class="bcs-side good">
+                <span class="bcs-tag text-yellow"><i class="fa-solid fa-check"></i> Web Alchemist Architecture</span>
+                <ul>
+                  <li>0% platform commissions &bull; Direct UPI</li>
+                  <li>100% of customer phone/email is yours</li>
+                  <li>Your brand commands full focus</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bento 2: The 3-Second Mobile Load Cliff -->
+          <div class="bento-cell glass-panel">
+            <div class="bc-top">
+              <span class="bc-kicker"><i class="fa-solid fa-gauge-simple-high text-yellow"></i> MOBILE SPEED CRITICAL</span>
+              <span class="bc-badge-red">&gt;3s = 53% Drop</span>
+            </div>
+            <h3 class="bc-title">Bloated Templates Kill Mobile Conversions</h3>
+            <p class="bc-desc">
+              Over 80% of local customers browse on phones. Standard WordPress templates take 5+ seconds to load, losing over half of your buyers before the page even renders.
+            </p>
+            <div class="bc-speed-bars">
+              <div class="bs-row">
+                <span class="bs-label">Typical Local Site</span>
+                <div class="bs-track"><div class="bs-bar slow" style="width: 85%;">5.4s (High Bounce)</div></div>
+              </div>
+              <div class="bs-row">
+                <span class="bs-label">Web Alchemist</span>
+                <div class="bs-track"><div class="bs-bar fast" style="width: 22%;">&lt;0.8s (Instant)</div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bento 3: Friction vs Seamless Digital Experience -->
+          <div class="bento-cell glass-panel">
+            <div class="bc-top">
+              <span class="bc-kicker"><i class="fa-solid fa-mobile-screen-button text-yellow"></i> SEAMLESS 1-CLICK EXPERIENCE</span>
+              <span class="bc-badge-green">+38% Higher Conversions</span>
+            </div>
+            <h3 class="bc-title">Instant Digital Experiences Instead of Outdated Friction</h3>
+            <p class="bc-desc">
+              Customers won't navigate clunky forms, wait on back-and-forth phone tag, or deal with outdated static pages. We engineer instant 1-click booking, inquiry, and purchasing flows in under 45 seconds.
+            </p>
+            <div class="bc-friction-pills">
+              <div class="bf-item bad"><i class="fa-solid fa-xmark"></i> Static pages &amp; clunky enquiry forms</div>
+              <div class="bf-item good"><i class="fa-solid fa-check text-yellow"></i> 1-Tap instant booking &amp; actions</div>
+              <div class="bf-item bad"><i class="fa-solid fa-xmark"></i> Endless back-and-forth phone tag</div>
+              <div class="bf-item good"><i class="fa-solid fa-check text-yellow"></i> Instant confirmation &amp; calendar sync</div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Interactive Cost of Inaction / Universal App Fee Calculator -->
+        <div class="cost-calculator-card glass-panel" id="calculator">
+          <div class="calc-header">
+            <span class="calc-badge"><i class="fa-solid fa-calculator text-yellow"></i> REVENUE & COMMISSION AUDIT</span>
+            <h3 class="calc-title">How Much Are Middlemen & Aggregators Taking From Your Business?</h3>
+            <p class="calc-subtitle">Third-party delivery apps, booking directories, and lead brokers charge 18% to 30% commission on your hard work. Select your industry to audit your exact monthly savings with a direct, custom website.</p>
+          </div>
+
+          <!-- Industry Selector Tabs -->
+          <div class="calc-industry-tabs" id="calcIndustryTabs">
+            <button type="button" class="calc-ind-btn active" data-ind="dining" data-rate="28" data-label="Monthly Takeaway & Orders" data-app="Zomato & Swiggy"><i class="fa-solid fa-utensils text-yellow"></i> Restaurants & Cafés (28%)</button>
+            <button type="button" class="calc-ind-btn" data-ind="salons" data-rate="25" data-label="Monthly Salon Appointments" data-app="Urban Company & Fresha"><i class="fa-solid fa-scissors text-yellow"></i> Salons & Spas (25%)</button>
+            <button type="button" class="calc-ind-btn" data-ind="gyms" data-rate="20" data-label="Monthly Gym Memberships" data-app="ClassPass & Fitternity"><i class="fa-solid fa-dumbbell text-yellow"></i> Gyms & Studios (20%)</button>
+            <button type="button" class="calc-ind-btn" data-ind="clinics" data-rate="18" data-label="Monthly Clinic Consultations" data-app="Practo & Booking Portals"><i class="fa-solid fa-stethoscope text-yellow"></i>  Clinics & Health (18%)</button>
+            <button type="button" class="calc-ind-btn" data-ind="services" data-rate="20" data-label="Monthly Client Revenue" data-app="Lead Brokers & Directories"><i class="fa-solid fa-briefcase text-yellow"></i>  Services & Boutiques (20%)</button>
+          </div>
+
+          <div class="calc-grid">
+            <div class="calc-controls">
+              <div class="calc-slider-group">
+                <div class="cs-label-row">
+                  <span id="csLabelText">Monthly Takeaway & Orders</span>
+                  <strong class="cs-val-display" id="salesValDisplay">₹2,00,000 / mo</strong>
+                </div>
+                <input type="range" min="50000" max="1000000" step="10000" value="200000" class="custom-range-slider" id="salesRangeSlider">
+                <div class="cs-scale-markers">
+                  <span>₹50K</span><span>₹2 Lakh</span><span>₹5 Lakh</span><span>₹10 Lakh</span>
+                </div>
+              </div>
+
+              <div class="calc-features-checklist" id="calcFeaturesList">
+                <div class="cf-item"><i class="fa-solid fa-circle-check text-yellow"></i> <strong>Zero Platform Cut:</strong> 100% of customer payments go straight to your bank account via UPI / Cards</div>
+                <div class="cf-item"><i class="fa-solid fa-circle-check text-yellow"></i> <strong>Instant UPI Settlements:</strong> Google Pay, PhonePe & Paytm directly into your account</div>
+                <div class="cf-item"><i class="fa-solid fa-circle-check text-yellow"></i> <strong>You Own Customer Data:</strong> Free WhatsApp re-engagement instead of paid middleman ads</div>
+              </div>
+            </div>
+
+            <div class="calc-results-display">
+              <div class="cr-box loss-box">
+                <span class="cr-label" id="calcLossLabel"><i class="fa-solid fa-arrow-trend-down"></i> Commission Paid to Zomato & Swiggy (28% Average)</span>
+                <span class="cr-value text-red" id="lostCommissionMonth">-₹56,000 / mo</span>
+                <span class="cr-annual" id="lostCommissionYear">Equals ₹6,72,000 lost every single year</span>
+              </div>
+              <div class="cr-box profit-box">
+                <span class="cr-label"><i class="fa-solid fa-shield-halved text-yellow"></i> Money Kept With Your Custom Website</span>
+                <span class="cr-value text-yellow" id="savedCommissionMonth">+₹56,000 / mo</span>
+                <span class="cr-annual text-white">Your custom website pays for itself in your very first month</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Big Transition Statement -->
+        <div class="transition-banner glass-panel">
+          <div class="tb-glow"></div>
+          <span class="tb-kicker">THE BOTTOM LINE</span>
+          <h3 class="tb-headline text-pressure" data-text-pressure="true">
+            &ldquo;Your customers are already online. <span class="accent-text">Your website should be too.&rdquo;</span>
+          </h3>
+          <p class="tb-desc">
+            A custom website doesn't cost your business money; it generates revenue, builds brand equity, and works for you 24 hours a day.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==============================================================
+         3. WHAT I BUILD (INTERACTIVE BUSINESS CATEGORIES)
+         ============================================================== -->
+    <section class="section categories-section" id="categories">
+      <div class="container">
+        
+        <div class="section-tag">
+          <span class="tag-num">03</span>
+          <span>SPECIALIZED ARCHITECTURE</span>
+        </div>
+
+        <h2 class="section-heading">Bespoke Solutions For Your Industry</h2>
+        <p class="section-subheading">Every business type has unique customer workflows. Here is what we build for yours:</p>
+
+        <!-- Interactive Industry Architecture Explorer -->
+        <div class="industry-explorer" id="industryExplorer">
+          <!-- Left Category Tabs -->
+          <div class="ie-tabs" role="tablist">
+            <button class="ie-tab active" data-industry="dining" type="button">
+              <span class="ie-tab-icon"><i class="fa-solid fa-utensils text-yellow"></i></span>
+              <div class="ie-tab-text">
+                <span class="ie-tab-title">Restaurants & Bistros</span>
+                <span class="ie-tab-sub">Table booking & zero-fee menus</span>
+              </div>
+              <i class="fa-solid fa-arrow-right ie-tab-arrow"></i>
+            </button>
+
+            <button class="ie-tab" data-industry="cafes" type="button">
+              <span class="ie-tab-icon"><i class="fa-solid fa-mug-hot text-yellow"></i> </span>
+              <div class="ie-tab-text">
+                <span class="ie-tab-title">Cafés & Bakeries</span>
+                <span class="ie-tab-sub">Line-bypass pickup & drops</span>
+              </div>
+              <i class="fa-solid fa-arrow-right ie-tab-arrow"></i>
+            </button>
+
+            <button class="ie-tab" data-industry="gyms" type="button">
+              <span class="ie-tab-icon"><i class="fa-solid fa-dumbbell text-yellow"></i></span>
+              <div class="ie-tab-text">
+                <span class="ie-tab-title">Gyms & Fitness Studios</span>
+                <span class="ie-tab-sub">Live schedules & trial passes</span>
+              </div>
+              <i class="fa-solid fa-arrow-right ie-tab-arrow"></i>
+            </button>
+
+            <button class="ie-tab" data-industry="salons" type="button">
+              <span class="ie-tab-icon"><i class="fa-solid fa-scissors text-yellow"></i></span>
+              <div class="ie-tab-text">
+                <span class="ie-tab-title">Salons & Barbershops</span>
+                <span class="ie-tab-sub">Chair selection & lookbooks</span>
+              </div>
+              <i class="fa-solid fa-arrow-right ie-tab-arrow"></i>
+            </button>
+
+            <button class="ie-tab" data-industry="services" type="button">
+              <span class="ie-tab-icon"><i class="fa-solid fa-stethoscope text-yellow"></i> </span>
+              <div class="ie-tab-text">
+                <span class="ie-tab-title">Clinics & Professional</span>
+                <span class="ie-tab-sub">Intake forms & credentials</span>
+              </div>
+              <i class="fa-solid fa-arrow-right ie-tab-arrow"></i>
+            </button>
+          </div>
+
+          <!-- Right Interactive Architecture Showcase Canvas -->
+          <div class="ie-display glass-panel" id="ieDisplay">
+            <div class="ied-header">
+              <div class="ied-badge" id="iedBadge">FOOD & HOSPITALITY</div>
+              <h3 class="ied-title" id="iedTitle">Restaurants & Bistros</h3>
+              <p class="ied-desc" id="iedDesc">
+                Visual food galleries, Sommelier pairings, real-time table booking syncing directly to staff tablets, and Google Maps local SEO dominance.
+              </p>
+            </div>
+
+            <!-- Customer Flow Pillars -->
+            <div class="ied-journey">
+              <div class="ied-step">
+                <span class="step-num">01</span>
+                <strong>Visual Discovery</strong>
+                <p id="iedStep1">Sub-second photo menu with allergy filters.</p>
+              </div>
+              <div class="ied-step">
+                <span class="step-num">02</span>
+                <strong>Instant Action</strong>
+                <p id="iedStep2">Table reservations & 0% fee pickup orders.</p>
+              </div>
+              <div class="ied-step">
+                <span class="step-num">03</span>
+                <strong>Customer Sync</strong>
+                <p id="iedStep3">Automated WhatsApp confirmation & calendar hold.</p>
+              </div>
+            </div>
+
+            <!-- Feature Tags & Impact -->
+            <div class="ied-footer">
+              <div class="ied-chips" id="iedChips">
+                <span class="ied-chip"><i class="fa-solid fa-check text-yellow"></i> Table Reservation Engine</span>
+                <span class="ied-chip"><i class="fa-solid fa-check text-yellow"></i> 0% Delivery Fee Takeaway</span>
+                <span class="ied-chip"><i class="fa-solid fa-check text-yellow"></i> Automated SMS Confirmations</span>
+              </div>
+              <div class="ied-impact">
+                <span class="impact-val" id="iedImpactVal">Save $1,200+/mo</span>
+                <span class="impact-lbl">By eliminating 3rd-party platform skimming</span>
+              </div>
+            </div>
+
+            <div class="ied-action-row">
+              <a href="#contact" class="btn btn-yellow-sm">
+                <span>Build This Workflow For My Business <i class="fa-solid fa-arrow-right"></i></span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ==============================================================
+         4. FEATURED BUSINESS WEBSITES (6 REAL CASE STUDIES)
+         ============================================================== -->
+    <section class="section work-section" id="work">
+      <div class="container">
+        
+        <div class="section-tag">
+          <span class="tag-num">04</span>
+          <span>PROVEN CLIENT SHOWCASES</span>
+        </div>
+
+        <h2 class="section-heading">Featured Business Websites</h2>
+        <p class="section-subheading">
+          Every project below is a production-grade, conversion-tested platform built to solve real business challenges.
+        </p>
+
+        <div class="showcase-grid minimal-showcase-grid" id="showcaseGrid">
+          
+          <!-- Project 1: Caffyo -->
+          <article class="project-card minimal-card" data-project="caffyo">
+            <div class="card-header-compact">
+              <span class="card-badge"><i class="fa-solid fa-mug-hot text-yellow"></i> CAFÉ &amp; ROASTERY</span>
+              <span class="card-live-pill"><span class="pulse-dot"></span> LIVE SITE</span>
+            </div>
+
+            <h3 class="card-title-compact">Caffyo: Artisan Coffee &amp; Roastery</h3>
+            
+            <p class="card-desc-compact">
+              High-speed mobile ordering and digital menu engineered for an artisan roastery to bypass 30% third-party aggregator commissions.
+            </p>
+
+            <div class="card-tags-compact">
+              <span><i class="fa-solid fa-bolt text-yellow"></i> Sub-Second Menu</span>
+              <span><i class="fa-brands fa-whatsapp text-yellow"></i> WhatsApp Checkout</span>
+              <span><i class="fa-solid fa-hand-holding-dollar text-yellow"></i> 0% Commission</span>
+            </div>
+
+            <div class="card-action-compact">
+              <a href="https://caffyo.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-yellow btn-demo-compact">
+                <span>Visit Website <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+              </a>
+              <span class="card-metric-compact"><i class="fa-solid fa-arrow-trend-up text-yellow"></i> +42% Direct Orders</span>
+            </div>
+          </article>
+
+          <!-- Project 2: Hadkar Meals -->
+          <article class="project-card minimal-card" data-project="hadkar">
+            <div class="card-header-compact">
+              <span class="card-badge"><i class="fa-solid fa-bowl-food text-yellow"></i> TIFFIN SERVICE</span>
+              <span class="card-live-pill"><span class="pulse-dot"></span> LIVE SITE</span>
+            </div>
+
+            <h3 class="card-title-compact">Hadkar Meals: Tiffin Suite</h3>
+            
+            <p class="card-desc-compact">
+              Hostel tiffin management and daily meal subscription platform with automated billing, cutoff enforcement, and direct kitchen sync.
+            </p>
+
+            <div class="card-tags-compact">
+              <span><i class="fa-solid fa-calendar-check text-yellow"></i> Daily Meal Engine</span>
+              <span><i class="fa-solid fa-receipt text-yellow"></i> Auto Billing</span>
+              <span><i class="fa-brands fa-whatsapp text-yellow"></i> 1-Tap WhatsApp</span>
+            </div>
+
+            <div class="card-action-compact">
+              <a href="https://hadkar-meals.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-yellow btn-demo-compact">
+                <span>Visit Website <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+              </a>
+              <span class="card-metric-compact"><i class="fa-solid fa-arrow-trend-up text-yellow"></i> 100% On-Time Orders</span>
+            </div>
+          </article>
+
+        </div>
+
+
+      </div>
+    </section>
+
+    <!-- ==============================================================
+         5. HOW IT WORKS (4-STEP VELOCITY PROCESS)
+         ============================================================== -->
+    <section class="section process-section" id="process">
+      <div class="container">
+        
+        <div class="section-tag">
+          <span class="tag-num">05</span>
+          <span>THE PROCESS</span>
+        </div>
+
+        <h2 class="section-heading">How We Build Your Website in 4 Steps</h2>
+        <p class="section-subheading">A streamlined, zero-stress process designed around busy business owners.</p>
+
+        <div class="steps-grid">
+          
+          <div class="step-card glass-panel">
+            <span class="step-badge">01</span>
+            <div class="step-icon"><i class="fa-solid fa-comments"></i></div>
+            <h3>Discover</h3>
+            <p>We review your business, understand your target customers, examine local competitors, and outline clear conversion goals.</p>
+            <span class="step-timeline"><i class="fa-regular fa-clock"></i> Day 1 &bull; 30-Min Discovery</span>
+          </div>
+
+          <div class="step-card glass-panel">
+            <span class="step-badge">02</span>
+            <div class="step-icon"><i class="fa-solid fa-palette"></i></div>
+            <h3>Design</h3>
+            <p>I design an interactive visual prototype tailored to your brand identity, business photography, and custom typography for your approval.</p>
+            <span class="step-timeline"><i class="fa-regular fa-clock"></i> Day 3 &bull; Visual Prototype</span>
+          </div>
+
+          <div class="step-card glass-panel">
+            <span class="step-badge">03</span>
+            <div class="step-icon"><i class="fa-solid fa-laptop-code"></i></div>
+            <h3>Build</h3>
+            <p>Engineering a sub-second, mobile-first website with conversion flows, enquiry dispatch, and local Google Maps schema markup.</p>
+            <span class="step-timeline"><i class="fa-regular fa-clock"></i> Day 6 &bull; Fast Engineering</span>
+          </div>
+
+          <div class="step-card glass-panel">
+            <span class="step-badge">04</span>
+            <div class="step-icon"><i class="fa-solid fa-rocket"></i></div>
+            <h3>Launch</h3>
+            <p>We connect your custom domain, set up your Google Business profile, train your staff, and launch live for your customers.</p>
+            <span class="step-timeline"><i class="fa-regular fa-clock"></i> Day 10 &bull; Live & Ringing</span>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==============================================================
+         6. ABOUT THE DEVELOPER
+         ============================================================== -->
+    <section class="section about-section" id="about">
+      <div class="container about-container">
+        
+        <div class="section-tag">
+          <span class="tag-num">06</span>
+          <span>THE DEVELOPER</span>
+        </div>
+
+        <div class="about-card glass-panel about-card-v2">
+          <div class="about-content-left">
+            <span class="about-badge"><i class="fa-solid fa-code text-yellow"></i> MOHAMMAD SHEES &bull; INDEPENDENT ARCHITECT</span>
+            <h2 class="about-headline">
+              &ldquo;Custom websites built to make local businesses <span class="accent-text">stand out and profit.&rdquo;</span>
+            </h2>
+            <p class="about-p">
+              Hi, I'm Mohammad Shees, founder of Web Alchemist. I don't use generic WordPress templates or restrictive website builders. I build custom, lightning-fast digital storefronts and ordering engines tailored specifically to local businesses.
+            </p>
+            <p class="about-p">
+              Every website is engineered for sub-second mobile performance, direct customer ownership without 3rd-party platform commissions, and prominent Google local search ranking.
+            </p>
+
+            <div class="about-commitments">
+              <div class="ac-item">
+                <i class="fa-solid fa-circle-check text-yellow"></i>
+                <div>
+                  <strong>Direct 1:1 Access:</strong> Work directly with the developer building your site. No agency account managers.
+                </div>
+              </div>
+              <div class="ac-item">
+                <i class="fa-solid fa-shield-halved text-yellow"></i>
+                <div>
+                  <strong>100% Code & IP Ownership:</strong> Your domain, source code, and customer data belong entirely to you with zero monthly lock-in.
+                </div>
+              </div>
+              <div class="ac-item">
+                <i class="fa-solid fa-bolt-lightning text-yellow"></i>
+                <div>
+                  <strong>Zero-Commission Architecture:</strong> Keep 100% of your earnings straight to your bank account via direct UPI.
+                </div>
+              </div>
+            </div>
+
+            <div class="subtle-tech-pills">
+              <span>React</span>
+              <span>Next.js</span>
+              <span>TypeScript</span>
+              <span>Spring Boot</span>
+              <span>Tailwind CSS</span>
+              <span>Three.js</span>
+              <span>PostgreSQL</span>
+              <span>Google Local Schema</span>
+            </div>
+          </div>
+
+          <div class="about-content-right">
+            <!-- Verified Atelier Credentials Dossier -->
+            <div class="atelier-credentials-card">
+              <div class="ac-card-header">
+                <div class="ac-status">
+                  <span class="vd-dot"></span>
+                  <span>VERIFIED ATELIER ARCHITECT</span>
+                </div>
+                <span class="vd-year">2026 ACTIVE</span>
+              </div>
+
+              <div class="ac-dossier-body">
+                <div class="ac-dossier-item">
+                  <div class="ac-dossier-icon"><i class="fa-solid fa-code text-yellow"></i></div>
+                  <div class="ac-dossier-text">
+                    <strong>100% Bespoke Code</strong>
+                    <p>No generic WordPress bloat or page-builder locks. High-speed custom web architecture.</p>
+                  </div>
+                </div>
+
+                <div class="ac-dossier-item">
+                  <div class="ac-dossier-icon"><i class="fa-solid fa-gauge-high text-yellow"></i></div>
+                  <div class="ac-dossier-text">
+                    <strong>Sub-0.8s Mobile Benchmark</strong>
+                    <p>Core Web Vitals engineered for instant, reliable loading on mobile cellular networks.</p>
+                  </div>
+                </div>
+
+                <div class="ac-dossier-item">
+                  <div class="ac-dossier-icon"><i class="fa-solid fa-shield-halved text-yellow"></i></div>
+                  <div class="ac-dossier-text">
+                    <strong>Direct Developer Guarantee</strong>
+                    <p>30 days complimentary post-launch warranty, staff training, and priority WhatsApp response.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ac-stats-row">
+                <div class="ac-stat-box">
+                  <span class="ac-snum">&lt;0.8s</span>
+                  <span class="ac-slbl">Load Speed</span>
+                </div>
+                <div class="ac-stat-box">
+                  <span class="ac-snum">100%</span>
+                  <span class="ac-slbl">IP Ownership</span>
+                </div>
+                <div class="ac-stat-box">
+                  <span class="ac-snum">&lt;24h</span>
+                  <span class="ac-slbl">Turnaround</span>
+                </div>
+              </div>
+
+              <div class="ac-action-footer">
+                <a href="#contact" class="btn btn-yellow btn-block btn-sm">
+                  <span>Start a Project with Mohammad <i class="fa-solid fa-arrow-right"></i></span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==============================================================
+         7. FREQUENTLY ASKED QUESTIONS (OBJECTION REMOVAL)
+         ============================================================== -->
+    <section class="section faq-section" id="faq">
+      <div class="container">
+        
+        <div class="section-tag">
+          <span class="tag-num">07</span>
+          <span>CLEAR ANSWERS & ZERO MYSTERY</span>
+        </div>
+
+        <h2 class="section-heading">Frequently Asked Questions</h2>
+        <p class="section-subheading">
+          Everything local business owners usually ask before starting. Clear answers to eliminate any fear of commitment.
+        </p>
+
+        <div class="faq-accordion-list">
+          
+          <div class="faq-item glass-panel active">
+            <button class="faq-question">
+              <span class="faq-q-text">How quickly can my business website be designed, built, and launched?</span>
+              <span class="faq-toggle-icon"><i class="fa-solid fa-plus"></i></span>
+            </button>
+            <div class="faq-answer">
+              <p>Typically 7 to 10 business days from our kickoff call to live launch. We handle all copywriting, layout, mobile responsiveness, menu entry, and Google Maps verification so you never have to waste your busy hours.</p>
+            </div>
+          </div>
+
+          <div class="faq-item glass-panel">
+            <button class="faq-question">
+              <span class="faq-q-text">How easy is it to change menu items, prices, or opening hours later?</span>
+              <span class="faq-toggle-icon"><i class="fa-solid fa-plus"></i></span>
+            </button>
+            <div class="faq-answer">
+              <p>Effortless. We provide an ultra-simple 1-tap mobile admin portal where you can toggle out-of-stock items, adjust prices, or edit specials in seconds. Alternatively, you can message our priority WhatsApp line and we handle it for you.</p>
+            </div>
+          </div>
+
+          <div class="faq-item glass-panel">
+            <button class="faq-question">
+              <span class="faq-q-text">Can customers order food or book appointments directly on their smartphones?</span>
+              <span class="faq-toggle-icon"><i class="fa-solid fa-plus"></i></span>
+            </button>
+            <div class="faq-answer">
+              <p>Yes, 100%. Over 80% of your visitors are on smartphones. Diners can reserve tables or place takeaway pickup orders in under 45 seconds without downloading an app or creating tedious login accounts.</p>
+            </div>
+          </div>
+
+          <div class="faq-item glass-panel">
+            <button class="faq-question">
+              <span class="faq-q-text">How does this compare to delivery apps like UberEats or DoorDash?</span>
+              <span class="faq-toggle-icon"><i class="fa-solid fa-plus"></i></span>
+            </button>
+            <div class="faq-answer">
+              <p>Third-party aggregators take 25% to 30% of every order and hide your customers' identities so they can advertise competitors to them. With your own custom website, you pay 0% commissions and own 100% of customer phone numbers and emails for repeat orders.</p>
+            </div>
+          </div>
+
+          <div class="faq-item glass-panel">
+            <button class="faq-question">
+              <span class="faq-q-text">Do I need to buy my own domain name, server, and SSL hosting?</span>
+              <span class="faq-toggle-icon"><i class="fa-solid fa-plus"></i></span>
+            </button>
+            <div class="faq-answer">
+              <p>No technical skills or separate vendors required. We manage the entire infrastructure: custom domain registration or transfer, sub-second global cloud hosting, HTTPS security certificates, and daily automated backups.</p>
+            </div>
+          </div>
+
+          <div class="faq-item glass-panel">
+            <button class="faq-question">
+              <span class="faq-q-text">What happens if I need changes or help after the website goes live?</span>
+              <span class="faq-toggle-icon"><i class="fa-solid fa-plus"></i></span>
+            </button>
+            <div class="faq-answer">
+              <p>Every project includes 30 days of complimentary post-launch support and staff walkthrough. After that, we offer optional flat-rate monthly care packages covering hosting, security updates, menu edits, and SEO monitoring.</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==============================================================
+         11. FINAL CTA: "YOUR NEXT CUSTOMER IS ALREADY LOOKING"
+         ============================================================== -->
+    <section class="section cta-section" id="contact">
+      <div class="container">
+        
+        <div class="cta-master-card glass-panel">
+          <div class="cta-glow"></div>
+
+          <span class="cta-kicker"><i class="fa-solid fa-sparkles text-yellow"></i> LET'S BUILD SOMETHING EXTRAORDINARY</span>
+          
+          <h2 class="cta-headline text-pressure" data-text-pressure="true">
+            "Your Next Customer Is <br class="desktop-only-br">
+            <span class="accent-text">Already Looking Online."</span>
+          </h2>
+
+          <p class="cta-subheading">
+            Let's build a website that gives them an undeniable reason to choose your business over everyone else.
+          </p>
+
+          <div class="cta-button-group">
+            <a href="#inquiryArea" class="btn btn-yellow btn-lg magnetic-btn" id="startProjectBtn">
+              <span>Start a Project <i class="fa-solid fa-arrow-right"></i></span>
+            </a>
+            <button class="btn btn-outline-white btn-lg magnetic-btn" id="bookCallBtn">
+              <span><i class="fa-regular fa-calendar-check text-yellow"></i> Book a 15-Min Call</span>
+            </button>
+          </div>
+
+          <!-- Direct Intake Form Area -->
+          <div class="inquiry-area" id="inquiryArea">
+            <form class="business-inquiry-form" id="businessInquiryForm" action="https://api.web3forms.com/submit" method="POST">
+              <div class="bif-title">Send a Direct Project Message</div>
+
+              <!-- Web3Forms Access Key -->
+              <input type="hidden" name="access_key" value="efa1e8e1-45b5-4d2c-b72b-b78cffe03ac9">
+              <input type="hidden" name="from_name" value="Web Alchemist Portfolio">
+              <input type="hidden" name="subject" value="New Project Inquiry - Web Alchemist">
+
+              <!-- Anti-Spam Bot Trap (Hidden from users) -->
+              <input type="checkbox" name="botcheck" class="hidden" style="display:none !important;" tabindex="-1" autocomplete="off">
+              <input type="text" name="_bot_honey" id="formHoney" style="display:none !important;" tabindex="-1" autocomplete="off">
+
+              <div class="bif-row">
+                <div class="bif-group">
+                  <label for="bizName">Your Business Name *</label>
+                  <input type="text" id="bizName" name="business_name" required placeholder="e.g. Bella Cucina Trattoria">
+                </div>
+                <div class="bif-group">
+                  <label for="ownerName">Your Name *</label>
+                  <input type="text" id="ownerName" name="owner_name" required placeholder="e.g. Marco Silva">
+                </div>
+              </div>
+
+              <div class="bif-row">
+                <div class="bif-group">
+                  <label for="bizEmail">Email Address *</label>
+                  <input type="email" id="bizEmail" name="email" required placeholder="marco@bellacucina.com">
+                </div>
+                <div class="bif-group">
+                  <label for="bizCategory">Business Category</label>
+                  <select id="bizCategory" name="business_category">
+                    <option value="restaurant">Restaurant / Bistro / Bar</option>
+                    <option value="cafe">Café / Roastery / Bakery</option>
+                    <option value="gym">Gym / Fitness Studio</option>
+                    <option value="salon">Salon / Barbershop / Spa</option>
+                    <option value="clinic">Clinic / Medical Practice</option>
+                    <option value="hotel">Hotel / Homestay</option>
+                    <option value="boutique">Boutique / Retail Store</option>
+                    <option value="service">Local / Home Services</option>
+                    <option value="other">Other Business</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="bif-group">
+                <label for="bizGoals">What would you like your new website to achieve? *</label>
+                <textarea id="bizGoals" name="project_goals" rows="3" required placeholder="e.g. We want to start taking direct takeaway pickup orders without paying delivery app commissions, and allow diners to book tables online."></textarea>
+              </div>
+
+              <button type="submit" id="submitInquiryBtn" class="btn btn-yellow btn-block btn-lg magnetic-btn">
+                <span>Send Inquiry & Get Free Video Audit <i class="fa-solid fa-paper-plane"></i></span>
+              </button>
+
+              <div class="inquiry-status" id="inquiryStatus"></div>
+            </form>
+          </div>
+
+          <!-- Direct Connect Grid (Email, Instagram, WhatsApp) -->
+          <div class="direct-connect-grid">
+            <a href="mailto:webalchemist20@gmail.com" class="dc-card glass-panel">
+              <div class="dc-icon-box">
+                <i class="fa-solid fa-envelope text-yellow"></i>
+              </div>
+              <div class="dc-info">
+                <span class="dc-label">Direct Email</span>
+                <strong class="dc-value">webalchemist20@gmail.com</strong>
+                <span class="dc-sub">Direct developer reply &bull; &lt;24h</span>
+              </div>
+            </a>
+
+            <a href="https://www.instagram.com/web.achemist" target="_blank" rel="noreferrer" class="dc-card glass-panel">
+              <div class="dc-icon-box">
+                <i class="fa-brands fa-instagram text-yellow"></i>
+              </div>
+              <div class="dc-info">
+                <span class="dc-label">Official Instagram</span>
+                <strong class="dc-value">@web.achemist</strong>
+                <span class="dc-sub">Live UI builds & daily stories</span>
+              </div>
+            </a>
+
+            <button type="button" class="dc-card glass-panel" id="dcStrategyBtn" style="border: 1px solid rgba(255, 255, 255, 0.08); text-align: left; background: rgba(16, 21, 31, 0.7); cursor: pointer; width: 100%;">
+              <div class="dc-icon-box">
+                <i class="fa-regular fa-calendar-check text-yellow"></i>
+              </div>
+              <div class="dc-info">
+                <span class="dc-label">Strategy Session</span>
+                <strong class="dc-value">Book 15-Min Call</strong>
+                <span class="dc-sub">Free 1:1 business audit & walkthrough</span>
+              </div>
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Interactive Project Preview Modal -->
+  <div class="modal-backdrop" id="projectModal">
+    <div class="modal-card glass-panel">
+      <button class="modal-close" id="closeProjectModal">&times;</button>
+      <div class="modal-body" id="modalProjectContent">
+        <!-- Injected dynamically via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 15-Minute Discovery Call Modal -->
+  <div class="modal-backdrop" id="callModal">
+    <div class="modal-card glass-panel call-modal-card">
+      <button class="modal-close" id="closeCallModal">&times;</button>
+      <div class="modal-header">
+        <span class="badge-icon"><i class="fa-regular fa-calendar-check text-yellow"></i></span>
+        <h3>Book a 15-Minute Strategy Call</h3>
+        <p>Pick a free slot to discuss your business goals, menu setup, and project timeline.</p>
+      </div>
+      <div class="slot-picker-grid">
+        <button class="time-slot active">Tomorrow &bull; 10:30 AM</button>
+        <button class="time-slot">Tomorrow &bull; 02:00 PM</button>
+        <button class="time-slot">Thursday &bull; 11:00 AM</button>
+        <button class="time-slot">Friday &bull; 03:30 PM</button>
+      </div>
+      <!-- Anti-Spam Bot Trap -->
+      <input type="text" name="_call_honey" id="callHoney" style="display:none !important;" tabindex="-1" autocomplete="off">
+      <div class="call-confirm-row">
+        <input type="email" id="callEmailInput" placeholder="Enter your business email" class="call-email-input">
+        <button class="btn btn-yellow-sm" id="confirmCallBtn">Confirm Booking</button>
+      </div>
+      <div id="callFeedback" class="call-feedback"></div>
+    </div>
+  </div>
+
+  <!-- Cookie Consent Banner -->
+  <div class="cookie-banner" id="cookieBanner" role="dialog" aria-live="polite">
+    <div class="cookie-content">
+      <div class="cookie-icon"><i class="fa-solid fa-cookie-bite text-yellow"></i></div>
+      <div class="cookie-text">
+        <strong>Privacy & Cookie Notice</strong>
+        <p>We use essential cookies to deliver sub-second performance and preserve your project inquiries. No advertising trackers are deployed.</p>
+      </div>
+    </div>
+    <div class="cookie-actions">
+      <button class="btn btn-outline-white btn-sm" id="cookieDeclineBtn">Essential Only</button>
+      <button class="btn btn-yellow-sm" id="cookieAcceptBtn">Accept All</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div class="f-brand">
+        <strong>WEB ALCHEMIST</strong>
+        <p>Bespoke web architecture by Mohammad Shees for local businesses.</p>
+      </div>
+      <div class="f-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <span class="f-dot">&bull;</span>
+        <a href="terms.html">Terms & Conditions</a>
+        <span class="f-dot">&bull;</span>
+        <button class="f-link-btn" id="openCookieSettings">Cookie Settings</button>
+        <span class="f-dot">&bull;</span>
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+      <div class="f-copy">
+        &copy; 2026 Web Alchemist &bull; Mohammad Shees &bull; All Rights Reserved.
+      </div>
+      <div class="f-top">
+        <a href="#hero" class="back-top-link">BACK TO TOP <i class="fa-solid fa-arrow-up"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom App Dock (Native Feel, Instant Jump, Anti-Endless-Scroll) -->
+  <nav class="mobile-bottom-dock" id="mobileBottomDock" aria-label="Mobile Navigation">
+    <div class="dock-container glass-panel">
+      <a href="#hero" class="dock-item active" data-section="hero" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+      </a>
+      <a href="#work" class="dock-item" data-section="work" aria-label="Work">
+        <div class="dock-icon-wrap">
+          <i class="fa-solid fa-briefcase"></i>
+          <span class="dock-badge">2</span>
+        </div>
+        <span>Work</span>
+      </a>
+      <a href="#calculator" class="dock-item" data-section="calculator" aria-label="Calculator">
+        <i class="fa-solid fa-calculator"></i>
+        <span>Calc</span>
+      </a>
+      <a href="#categories" class="dock-item" data-section="categories" aria-label="Services">
+        <i class="fa-solid fa-layer-group"></i>
+        <span>Services</span>
+      </a>
+      <a href="#contact" class="dock-item dock-item-highlight" data-section="contact" aria-label="Contact">
+        <i class="fa-solid fa-paper-plane"></i>
+        <span>Contact</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Mobile Floating Back to Top Button -->
+  <button class="mobile-back-to-top" id="mobileBackToTop" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <script src="app.js?v=3.0"></script>
+</body>
+</html>

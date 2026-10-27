@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://webalchemist.dev/sitemap.xml

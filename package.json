@@ -1,0 +1,12 @@
+{
+  "name": "freelance-3d-portfolio",
+  "version": "1.0.0",
+  "description": "Immersive 3D scroll animated portfolio showcasing websites for local businesses, restaurants and cafes",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "keywords": ["portfolio", "threejs", "3d", "local-business", "cafes", "restaurants"],
+  "author": "",
+  "license": "MIT"
+}
